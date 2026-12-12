@@ -1,0 +1,11 @@
+Options -Indexes
+
+# Ayar ve yardımcı dosyalara dışarıdan doğrudan erişimi kapat
+<FilesMatch "^(config|lib)\.php$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "same-origin"
+</IfModule>

@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Tight Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #03050b;
+  color: #e9eef8;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#root {
+  height: 100%;
+}
+
+/* Koyu cam paneller */
+.glass {
+  background: rgba(10, 15, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* iPhone tarzı sıvı cam bar: çok şeffaf, arkası bulanık, kenarları yumuşak */
+.glass-ios {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.035) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.3),
+    inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.08),
+    inset 0 0 18px rgba(255, 255, 255, 0.04),
+    0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* üstten alta solan ince ışık kenarı */
+.glass-ios::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.02) 70%, rgba(255, 255, 255, 0.12));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.glass-ios:hover,
+.glass-ios:focus-within {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.06) 100%);
+}
+.glass-ios button {
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-ios button:active {
+  transform: scale(0.94);
+}
+
+/* Ekranın üstü: yumuşakça kaybolan karartma (bulanıklık yok — performans için) */
+.soft-top {
+  height: 200px;
+  background: linear-gradient(
+    to bottom,
+    rgba(3, 5, 11, 0.62) 0%,
+    rgba(3, 5, 11, 0.42) 28%,
+    rgba(3, 5, 11, 0.18) 58%,
+    rgba(3, 5, 11, 0.05) 82%,
+    rgba(3, 5, 11, 0) 100%
+  );
+}
+@media (max-width: 640px) {
+  .soft-top {
+    height: 240px;
+  }
+}
+
+/* Başlıktaki küçük dönen dünya */
+.mini-earth {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 50%;
+  background: url("/textures/earth-2k.jpg") 0 50% / 200% 100% repeat-x;
+  box-shadow:
+    inset -0.12em -0.08em 0.22em rgba(0, 0, 0, 0.55),
+    inset 0.06em 0.05em 0.12em rgba(255, 255, 255, 0.35),
+    0 0 0.35em rgba(120, 190, 255, 0.45);
+  animation: mini-earth-spin 24s linear infinite;
+}
+@keyframes mini-earth-spin {
+  to {
+    background-position: -200% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-earth {
+    animation: none;
+    background-position: -60% 50%;
+  }
+}
+
+/* Küre üzerindeki ülke etiketi */
+.globe-label {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(6, 10, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: 500 13px/1.2 "Inter Tight Variable", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+/* Yazı alanlarında köşeli beyaz çerçeve yok — odak, kutunun kendi yuvarlak kenarıyla gösterilir */
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* Yatay kaydırma çubuğunu incelt */
+ul::-webkit-scrollbar {
+  height: 6px;
+}
+ul::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
